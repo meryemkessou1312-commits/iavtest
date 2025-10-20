@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carte Leaflet - IAV Hassan II</title>
+
+  <!-- Feuilles de style et script Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    #map {
+      width: 1600px;
+      height: 800px;
+      margin: auto;
+      border: 2px solid #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="map"></div>
+
+  <script>
+    // === Initialisation de la carte centrée sur l’IAV ===
+    const map = L.map('map').setView([33.9745, -6.8675], 17);
+
+    // === Carte de base Leaflet (OpenStreetMap par défaut) ===
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap | Carte Leaflet'
+    }).addTo(map);
+
+    // === Clinique vétérinaire ===
+    const clinique = L.polygon([
+      [33.974223463873344, -6.868923702219224],
+      [33.974518231486165, -6.868607085753017],
+      [33.97437704040417, -6.868356182138287],
+      [33.97404759363442, -6.868660850813317]
+    ], {
+      color: "red",
+      fillColor: "#ff6666",
+      fillOpacity: 0.6
+    }).addTo(map);
+
+    L.marker([33.97432, -6.8686])
+      .addTo(map)
+      .bindPopup("<b>Clinique vétérinaire de l'IAV Hassan II</b><br>Centre de soins et de recherche vétérinaire.");
+
+    // === IAA ===
+    const iaa = L.polygon([
+      [33.97470631360206, -6.866116892379182],
+      [33.974584656590714, -6.865893111037634],
+      [33.9743971662348, -6.866073235815002],
+      [33.9745461956787, -6.866306588001923]
+    ], {
+      color: "blue",
+      fillColor: "#6699ff",
+      fillOpacity: 0.6
+    }).addTo(map);
+
+    L.marker([33.97457, -6.8661])
+      .addTo(map)
+      .bindPopup("<b>IAA</b><br>Institut Agronomique et Agroalimentaire.");
+
+    // === Pôle digital de l’agriculture ===
+    const poleDigital = L.polygon([
+      [33.97699343638102, -6.865881395257635],
+      [33.9767915845525, -6.865787603820469],
+      [33.97671751036676, -6.866031014931019],
+      [33.97690454756147, -6.866124806368111]
+    ], {
+      color: "green",
+      fillColor: "#66cc66",
+      fillOpacity: 0.6
+    }).addTo(map);
+
+    L.marker([33.97688, -6.86597])
+      .addTo(map)
+      .bindPopup("<b>Pôle digital de l’agriculture</b><br>Espace d’innovation numérique pour l’agriculture.");
+
+    // === Équitation Club El Harka ===
+    const redIcon = L.icon({
+      iconUrl: 'https://maps.google.com/mapfiles/ms/icons/red-dot.png',
+      iconSize: [32, 32],
+      iconAnchor: [16, 32],
+      popupAnchor: [0, -32]
+    });
+
+    L.marker([33.975488148362004, -6.8687678619848045], { icon: redIcon })
+      .addTo(map)
+      .bindPopup("<b>Équitation Club El Harka</b><br>Centre d'entraînement et d'activités équestres.");
+  </script>
+
+</body>
+</html>
